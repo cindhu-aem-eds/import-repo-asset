@@ -50,9 +50,26 @@ public class IngredientAssets {
         return technicalDocumentAssets;
     }
     public List<Asset> getTechnicalDocuments(IngredionAssetManager assetManager, Region region, int productId, List<String> assetIds) {
+        log.info("Entered into Technical");
+        log.info("Inside getTechnical region:{}",region);
+        log.info("Inside getTechnical productId:{}",productId);
+
         if (region != null && productId != 0) {
             try {
-                return assetManager.getTechnicalDocuments(region, productId, assetIds);
+                List<Asset>assets = assetManager.getTechnicalDocuments(region, productId, assetIds);
+                
+                if(assets != null)
+                {
+                    log.info("Technical doc found :{}", assets.size());
+                    for(Asset asset:assets)
+                    {
+                        log.info("Technical doc Path :{}",asset.getPath());
+                    }
+                }
+                else{
+                    log.info("assetManager.getTechnicalDocuments() is Null");
+                }
+                return assets;
             } catch (Exception e) {
                 /*
                  * Do nothing. There is a known issue with DefaultIngredionAssetManager
@@ -61,6 +78,7 @@ public class IngredientAssets {
                  * Surrounding this call with a try/catch to handle IllegalStateExceptions
                  * more gracefully
                  */
+                log.error("exception while fetching technical documents Region={},ProductId={},AssetIds={}",region,productId,assetIds,e);
                 if (log.isWarnEnabled()) {
                     log.warn(e.getLocalizedMessage(), e);
                 }
