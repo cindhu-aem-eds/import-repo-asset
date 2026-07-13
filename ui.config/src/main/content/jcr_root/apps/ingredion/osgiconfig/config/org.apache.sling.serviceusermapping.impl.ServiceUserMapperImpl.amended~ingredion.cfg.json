@@ -1,13 +1,13 @@
 {
     "user.mapping":[
-        "aem-ingredion-project.core:productPageManager=productPageManager",
-        "aem-ingredion-project.core:taxonomyManager=taxonomyManager",
-        "aem-ingredion-project.core:ingredionAssetManager=ingredionAssetManager",
-        "aem-ingredion-project.core:importerAuditService=importerAuditService",
-        "aem-ingredion-project.core:sdsImporter=sdsImporter",
-        "aem-ingredion-project.core:sdsLocaleService=sdsLocaleService",
-        "aem-ingredion-project.core:assetManager=assetManager",
-        "aem-ingredion-project.core:importerReplicationService=importerReplicationService",
-		"aem-ingredion-project.core:aem-sharepoint-certificate-user=aem-sharepoint-certificate-user"
+        "aem-ingredion-project.core:productPageManager=[productPageManager]",
+        "aem-ingredion-project.core:taxonomyManager=[taxonomyManager]",
+        "aem-ingredion-project.core:ingredionAssetManager=[ingredionAssetManager]",
+        "aem-ingredion-project.core:importerAuditService=[importerAuditService]",
+        "aem-ingredion-project.core:sdsImporter=[sdsImporter]",
+        "aem-ingredion-project.core:sdsLocaleService=[sdsLocaleService]",
+        "aem-ingredion-project.core:assetManager=[assetManager]",
+        "aem-ingredion-project.core:importerReplicationService=[importerReplicationService]",
+		"aem-ingredion-project.core:aem-sharepoint-certificate-user=[aem-sharepoint-certificate-user]"
     ]
 }
