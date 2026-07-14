@@ -318,8 +318,15 @@ public class DefaultIngredionSharePointService implements IngredionSharePointSer
 			
 			LOG.info("my Converted API endpoint for document fetch: {}", encodedPath);
 			LOG.info("my new Converted API endpoint for document fetch: {}", encodedPath2);
+			
+			String filePath = "/sites/Product_quality/SAquality/Product/TDS_ES_AMISOL_3408 #_10000000000000071_04.PDF";
+			
+			String siteUrl = "https://ingredion.sharepoint.com/sites/Product_quality";
+			String endpoint = siteUrl +"/_api/web/GetFileByServerRelativePath(decodedurl='" +filePath.replace("'", "''") +"')/$value";
+			
+			LOG.info("using AI: {}", endpoint);
 			try {
-				HttpGet request = new HttpGet(encodedPath);
+				HttpGet request = new HttpGet(endpoint);
 				request.setHeader("Accept", "application/pdf");
 				CloseableHttpClient httpClient = buildHttpClient(this.config);
 
