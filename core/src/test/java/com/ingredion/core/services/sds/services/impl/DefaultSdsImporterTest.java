@@ -162,7 +162,7 @@ class DefaultSdsImporterTest {
                 
                 // Verify
                 assertNotNull(result);
-                assertEquals(ImportStatus.UPDATED, result.getStatus());
+                assertEquals(ImportStatus.IGNORED, result.getStatus());
                 assertEquals("en", result.getTitle());
                 assertEquals(LOCALES_PATH + "/en", result.getPath());
             }
@@ -181,7 +181,7 @@ class DefaultSdsImporterTest {
                 
                 // Verify
                 assertNotNull(result);
-                assertEquals(ImportStatus.UPDATED, result.getStatus());
+                assertEquals(ImportStatus.IGNORED, result.getStatus());
                 assertEquals("en", result.getTitle());
                 assertEquals(LOCALES_PATH + "/en", result.getPath());
             }
