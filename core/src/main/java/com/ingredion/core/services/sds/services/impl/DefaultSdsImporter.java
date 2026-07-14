@@ -243,7 +243,7 @@ public class DefaultSdsImporter implements SdsImporter {
             if (localesNode.hasNode(languageCode)) {
                 localeNode = localesNode.getNode(languageCode);
                 LOG.info("name is {} ,language is {}, language code is {}", localeNode.getName(), sdsLocale.getLanguage(), sdsLocale.getLanguageCode());
-                status = SdsLocale.fromNode(localeNode).equals(sdsLocale) ? ImportStatus.IGNORED : ImportStatus.UPDATED;
+                status = (localeNode.getName()).equals(sdsLocale.getLanguage()) ? ImportStatus.IGNORED : ImportStatus.UPDATED;
             } else {
                 localeNode = JcrUtil.createPath(
                         localesNode.getPath() + "/" + languageCode,

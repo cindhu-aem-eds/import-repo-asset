@@ -265,6 +265,7 @@ public class DefaultTechnicalDocumentsImporter implements TechnicalDocumentsImpo
                     .map(techDoc -> techDoc.getId().toString())
                     .collect(Collectors.toSet());
             LOG.info(" Sharepoint File DocIds: {}", allDocIds);
+            
             if(!names.isEmpty() && !allDocIds.isEmpty()) {
                 assetManager.getSdsAssets().forEach(sds -> {
                     try {
