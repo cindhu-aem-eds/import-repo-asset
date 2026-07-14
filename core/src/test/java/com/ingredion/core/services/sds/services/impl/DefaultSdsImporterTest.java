@@ -145,6 +145,7 @@ class DefaultSdsImporterTest {
             when(localesNode.hasNode("en")).thenReturn(true);
             when(localesNode.getNode("en")).thenReturn(existingLocaleNode);
             when(localesNode.getSession()).thenReturn(session);
+            when(existingLocaleNode.getName()).thenReturn("en");
             when(existingLocaleNode.getPath()).thenReturn(LOCALES_PATH + "/en");
             
             // Mock static SdsLocale.fromNode
