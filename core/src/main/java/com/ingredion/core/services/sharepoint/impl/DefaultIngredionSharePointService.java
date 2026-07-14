@@ -309,9 +309,15 @@ public class DefaultIngredionSharePointService implements IngredionSharePointSer
 			String encodedPath = String.format(
 					"https://ingredion.sharepoint.com/sites/Product_quality/_api/web/getfilebyserverrelativeurl('%s')/$value", URLEncoder
 							.encode(serverRelativeUrl, StandardCharsets.UTF_8).replace("%2F", "/").replace("+", "%20"));
-			//encodedPath=URLEncoder.encode(asset.getPath(),StandardCharsets.UTF_8)
+			String encodedPath1=URLEncoder.encode(serverRelativeUrl,StandardCharsets.UTF_8);
+			LOG.info("my new relative path {}", encodedPath1);
+			
+			String encodedPath2 = String.format(
+					"https://ingredion.sharepoint.com/sites/Product_quality/_api/web/getfilebyserverrelativeurl('%s')/$value", URLEncoder
+					.encode(serverRelativeUrl, StandardCharsets.UTF_8).replace("%2F", "/").replace("+", "%20"));
 			
 			LOG.info("my Converted API endpoint for document fetch: {}", encodedPath);
+			LOG.info("my new Converted API endpoint for document fetch: {}", encodedPath2);
 			try {
 				HttpGet request = new HttpGet(encodedPath);
 				request.setHeader("Accept", "application/pdf");
