@@ -637,13 +637,23 @@ public class DefaultIngredionAssetManager  implements IngredionAssetManager {
             }
 
             Object docTypeObj = metadataProperties.getOrDefault(PROPERTY_DOCUMENT_TYPE_ID, "");
+            LOG.info("docTypeObj from metadataProperties: {}", docTypeObj);
             docType = docTypeObj != null ? docTypeObj.toString() : "";
+            LOG.info("docType from metadataProperties: {}", docType);
             for (DocumentType doc : documentTypes) {
+                LOG.info("DocmentType display name : {}", doc.getDisplayName());
                 if (null != doc.getDisplayName() && doc.getDisplayName().equals(docType)){
                     documentType = doc;
                     break;
                 }
             }
+           /*
+             // Fallback: if no taxonomy match found, preserve raw metadata value
+            if (documentType == null && docType != null && !docType.trim().isEmpty()) {
+                LOG.warn("No taxonomy match for documentType '{}' on asset {} - using raw metadata as fallback", docType, asset.getPath());
+                documentType = new DocumentType(null, docType, null, null, docType, false, false);
+            }
+                */
             Object languageObj = metadataProperties.getOrDefault(PROPERTY_LANGUAGE_CODE, "");
             languageCode = languageObj != null ? languageObj.toString() : "";
 

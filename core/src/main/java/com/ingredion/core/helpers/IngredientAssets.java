@@ -33,7 +33,9 @@ public class IngredientAssets {
         if (region != null && productId != 0) {
             try {
                 technicalDocumentAssets = assetManager.getTechnicalDocumentAssets(region, productId).stream()
-                        .filter(asset -> asset.getTechnicalDocument().getDocumentType() != null && asset.getTechnicalDocument().getDocumentType().isPublick()).collect(Collectors.toList());
+                        .filter(asset -> asset.getTechnicalDocument()!=null 
+                        && asset.getTechnicalDocument().getDocumentType() != null
+                        && asset.getTechnicalDocument().getDocumentType().isPublick()).collect(Collectors.toList());
             } catch (Exception e) {
                 /*
                  * Do nothing. There is a known issue with DefaultIngredionAssetManager
