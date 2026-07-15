@@ -72,8 +72,11 @@ public class DocumentsDownloadServlet extends SlingSafeMethodsServlet {
             byte[] zip=null;
             String fileName="";
             String productId = req.getParameter("productId");
+            log.info("productId  :{}",productId );
             String assetsId = req.getParameter("assetId");
+            log.info("assetsId :{}",assetsId);
             String documentType=req.getParameter("documentType");
+            log.info("documentType :{}",documentType);
             List<String> assetsList = new ArrayList<String>();
 
             if (!StringUtils.isEmpty(assetsId)) {
@@ -84,7 +87,9 @@ public class DocumentsDownloadServlet extends SlingSafeMethodsServlet {
             }
             if (!StringUtils.isEmpty(productId) && Objects.nonNull(region)){
                 productSummary = productPageManager.getProduct(Objects.requireNonNull(region.getName()), productId, queryBuilder, req);
+                log.info("productSummary : {}" , productSummary);
                 fileName = ingredientAssets.getFileName(productSummary);
+                log.info("fileName : {}" , fileName);
             }
             if (productSummary!=null && assetsList.size() == 0 && documentType.equalsIgnoreCase("all")) {
                 //download combined list of technical and SDS document

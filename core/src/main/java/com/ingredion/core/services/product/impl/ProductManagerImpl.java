@@ -83,6 +83,7 @@ public class ProductManagerImpl implements ProductManager {
 
         String cfFolderPath = "/content/dam/content-fragments/products/" + region.getName();
         Resource cfFolder = resourceResolver.getResource(cfFolderPath);
+        LOG.info("cfFolder : {}" ,cfFolder );
         List<Product> products = new ArrayList<>();
         Resource cfRoot = resourceResolver.getResource(cfFolderPath);
         if (cfRoot != null) {
@@ -226,11 +227,15 @@ public class ProductManagerImpl implements ProductManager {
                         Integer taxonomyId = properties.get("taxonomyId", Integer.class);
                         Calendar lastModified = properties.get("modified", Calendar.class);
                         String title = properties.get("title", String.class);
+                        LOG.info("title of documenttype:{}",title);
                         String displayName = properties.get("displayName", String.class);
+                        LOG.info("displayName of documenttype:{}",displayName);
                         Boolean extranet = properties.get("extranet", Boolean.class);
                         Boolean publick = properties.get("public", Boolean.class);
 
                         documentTypes.add(new DocumentType(id,title,lastModified,taxonomyId,displayName,publick,extranet));
+
+                        LOG.info("list of DocumentType: {}", documentTypes);
                     }
                 }
             }
@@ -368,6 +373,7 @@ public class ProductManagerImpl implements ProductManager {
 
         String brand = properties.get("brand", String.class);
         String productName = properties.get("productName", String.class);
+        LOG.info("productName:{}",productName);
         Integer taxonomyId = properties.get("taxonomyId", Integer.class);
         String externalUrl = properties.get("externalUrl", String.class);
         String description = properties.get("description", String.class);
@@ -379,6 +385,7 @@ public class ProductManagerImpl implements ProductManager {
         return new Product(id, productName, lastModified, taxonomyId, isPublic, isExtranet,
                 applicationsForProduct, subApplicationsForProduct, attributesForProduct, brand, externalUrl,
                 description, productFamily, productType, country, growthPlatform);
+
     }
 
     private <T extends ListItem> List<T> findListItems(ValueMap properties, List<T> items, String propertyName) {

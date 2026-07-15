@@ -70,6 +70,10 @@ public class ImporterTechnicalDocumentsServlet extends AbstractJsonResponseServl
                             technicalDocument.getTechnicalDocument().getDocumentType() != null
                             ? technicalDocument.getTechnicalDocument().getDocumentType().getTitle()
                             : "");
+                    LOG.info(" value of technicalDocument.getTechnicalDocument(): {}",technicalDocument.getTechnicalDocument());
+                    LOG.info(" value of technicalDocument.getDocumentType(): {}",technicalDocument.getTechnicalDocument().getDocumentType());
+                    LOG.info(" value of technicalDocument.getDocumentType().getDisplayName(): {}",technicalDocument.getTechnicalDocument().getDocumentType().getDisplayName());
+                    LOG.info(" value of technicalDocument.getDocumentType().getTitle(): {}",technicalDocument.getTechnicalDocument().getDocumentType().getTitle());
                     map.put("products", technicalDocument.getTechnicalDocument() != null
                             ? technicalDocument.getTechnicalDocument().getProducts().stream()
                             .map(Product::getTitle)

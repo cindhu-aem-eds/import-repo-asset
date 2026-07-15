@@ -275,6 +275,7 @@ public class DefaultIngredionAssetManager  implements IngredionAssetManager {
       List<Asset> assets = new ArrayList<>();
 
         List<String> documentTypes = productPageManager.getDocumentTypes(region).stream().map(d->d.getDisplayName()).collect(Collectors.toList());
+         LOG.info("Inside getTecnicalDocuments,documentTypes : {}", documentTypes);
 
         if (regionFolder != null) {
             String PROPERTY_PRODUCTIDS = "jcr:content/metadata/ingredion:productIds";
@@ -319,9 +320,13 @@ public class DefaultIngredionAssetManager  implements IngredionAssetManager {
                     Asset asset = rs.adaptTo(Asset.class);
                     Map<String, Object> metadataProperties = getMetadataProperties(asset);
                     Object docTypeObj = metadataProperties.getOrDefault(PROPERTY_DOCUMENT_TYPE_ID, "");
+                    LOG.info("docTypeObj:{}" , docTypeObj);
                     String docType = docTypeObj != null ? docTypeObj.toString() : "";
+                    LOG.info("docType:{}" , docType);
+                    LOG.info("value documentTypes.contains(docType) :{}" , documentTypes.contains(docType));
                     if(null != asset && documentTypes.contains(docType)){
                         assets.add(asset);
+                        LOG.info("asset :{}" , asset);
                     }
                 } catch (Exception e) {
                     LOG.error("Error processing technical document hit at path {}",
@@ -637,10 +642,13 @@ public class DefaultIngredionAssetManager  implements IngredionAssetManager {
             }
 
             Object docTypeObj = metadataProperties.getOrDefault(PROPERTY_DOCUMENT_TYPE_ID, "");
+            LOG.info("docTypeObj :{}",docTypeObj);
             docType = docTypeObj != null ? docTypeObj.toString() : "";
+            LOG.info("docType :{}",docType);
             for (DocumentType doc : documentTypes) {
                 if (null != doc.getDisplayName() && doc.getDisplayName().equals(docType)){
                     documentType = doc;
+                    LOG.info("docmentType :{}", documentType);
                     break;
                 }
             }
