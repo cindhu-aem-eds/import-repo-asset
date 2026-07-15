@@ -70,10 +70,24 @@ public class ImporterTechnicalDocumentsServlet extends AbstractJsonResponseServl
                             technicalDocument.getTechnicalDocument().getDocumentType() != null
                             ? technicalDocument.getTechnicalDocument().getDocumentType().getTitle()
                             : "");
+<<<<<<< HEAD
                     LOG.info("technicalDocument.getTechnicalDocument() not null :{}", technicalDocument.getTechnicalDocument());
                     LOG.info("technicalDocument.getTechnicalDocument().getDocumentType() : {}",technicalDocument.getTechnicalDocument().getDocumentType());
                     LOG.info("technicalDocument.getTechnicalDocument().getDocumentType().getTitle() :{}",technicalDocument.getTechnicalDocument().getDocumentType().getTitle());
                     LOG.info("technicalDocument.getTechnicalDocument().getDocumentType().getDisplayName() :{}",technicalDocument.getTechnicalDocument().getDocumentType().getDisplayName());
+=======
+
+                LOG.info(" value of technicalDocument.getTechnicalDocument(): {}",technicalDocument.getTechnicalDocument());
+                LOG.info(" value of technicalDocument.getDocumentType(): {}",technicalDocument.getTechnicalDocument().getDocumentType());
+                LOG.info(" value of technicalDocument.getDocumentType().getDisplayName(): {}",technicalDocument.getTechnicalDocument().getDocumentType().getDisplayName());
+                LOG.info(" value of technicalDocument.getDocumentType().getTitle(): {}",technicalDocument.getTechnicalDocument().getDocumentType().getTitle());
+
+                    /* map.put("documentTypeTesting", technicalDocument.getTechnicalDocument() != null &&
+                            technicalDocument.getTechnicalDocument().getDocumentType() != null
+                            ? technicalDocument.getTechnicalDocument().getDocumentType().getDisplayName()
+                            : "");     */
+                                
+>>>>>>> 53ba64585ee54b387866c7dab0f7b889abd38df4
                     map.put("products", technicalDocument.getTechnicalDocument() != null
                             ? technicalDocument.getTechnicalDocument().getProducts().stream()
                             .map(Product::getTitle)
