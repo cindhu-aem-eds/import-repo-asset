@@ -181,14 +181,15 @@ public class DefaultIngredionAssetManager  implements IngredionAssetManager {
     @Override
     public List<TechnicalDocumentAsset> getTechnicalDocumentAssets(Region region) {
         resourceResolver.refresh();
-
+        LOG.info("Inside getTechnicalDocumentAssets(region)");
         
         List<TechnicalDocumentAsset> technicalDocumentAssets = new ArrayList<>();
 
         List<Product> products = productPageManager.getProducts(region);
+
         List<DocumentType> documentTypes = productPageManager.getDocumentTypes(region);
         Resource regionFolder = resourceResolver.getResource(PATH_TECHNICAL_DOCUMENTS + "/" + region.getName());
-
+        LOG.info("regionFolder :{}",regionFolder);
         if (regionFolder != null) {
             Iterator<Asset> assets = DamUtil.getAssets(regionFolder);
             while (assets.hasNext()) {

@@ -62,6 +62,12 @@ public class ImporterTechnicalDocumentsServlet extends AbstractJsonResponseServl
                         Comparator.nullsFirst(String::compareToIgnoreCase)
                 ))
                 .map(technicalDocument -> {
+                    LOG.info("Technical Document ");
+                    LOG.info("Iniside map Technical Document:{},DocumentType:{} ,DocumentTypeTitle:{}  ",
+                            technicalDocument.getTechnicalDocument(),
+                            technicalDocument.getTechnicalDocument() != null ? technicalDocument.getTechnicalDocument().getDocumentType():null ,
+                            technicalDocument.getTechnicalDocument() != null && technicalDocument.getTechnicalDocument().getDocumentType() != null
+                                    ? technicalDocument.getTechnicalDocument().getDocumentType().getTitle() : "");
                     Map<String, Object> map = new HashMap<>();
                     map.put("id", technicalDocument.getId());
                     map.put("title", technicalDocument.getTechnicalDocument() != null ? technicalDocument.getTechnicalDocument().getTitle() : null);

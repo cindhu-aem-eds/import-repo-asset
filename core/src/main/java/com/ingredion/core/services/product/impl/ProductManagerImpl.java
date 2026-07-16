@@ -76,6 +76,7 @@ public class ProductManagerImpl implements ProductManager {
 
     @Override
     public List<Product> getProducts(Region region) {
+        LOG.info("Inside getProducts- region:{}",region );
         resourceResolver.refresh();
         List<Application> applications = this.getApplications(region);
         List<SubApplication> subApplications = this.getSubApplications(region);
@@ -86,14 +87,18 @@ public class ProductManagerImpl implements ProductManager {
         LOG.info("cfFolder : {}" ,cfFolder );
         List<Product> products = new ArrayList<>();
         Resource cfRoot = resourceResolver.getResource(cfFolderPath);
+        LOG.info("cfRoot : {}" ,cfRoot );
         if (cfRoot != null) {
             if (cfFolder != null) {
                 for (Resource cfResource : cfFolder.getChildren()) {
                     Resource jcrContent = cfResource.getChild("jcr:content");
+                    LOG.info("jcrContent : {}" ,jcrContent );
                     if (jcrContent != null && Boolean.TRUE.equals(jcrContent.getValueMap().get("contentFragment", Boolean.class))) {
                         Resource dataResource = jcrContent.getChild("data");
+                        LOG.info("dataResource : {}" ,dataResource );
                         if (dataResource != null) {
                             Product product = buildProductFromContentFragment(dataResource, applications, subApplications, attributes);
+                            LOG.info("product from getProducts :{}" , product);
                             products.add(product);
                         }
                     }
@@ -209,10 +214,14 @@ public class ProductManagerImpl implements ProductManager {
     }
     @Override
     public List<DocumentType> getDocumentTypes(Region region) {
+        LOG.info("Entered into getDocumentTypes");
         List<DocumentType> documentTypes = new ArrayList<>();
         String cfFolderPath = "/content/dam/content-fragments/document-type/" + region.getName();
         Resource cfFolder = resourceResolver.getResource(cfFolderPath);
+        LOG.info("cfFolder:{}" , cfFolder);
         Resource cfRoot = resourceResolver.getResource(cfFolderPath);
+        LOG.info("cfRoot:{}" , cfRoot);
+
         if (cfRoot != null) {
             if (cfFolder != null) {
                 for (Resource cfResource : cfFolder.getChildren()) {
@@ -356,10 +365,13 @@ public class ProductManagerImpl implements ProductManager {
 
     private Product buildProductFromContentFragment(Resource cfDataResource, List<Application> applications,
                                                     List<SubApplication> subApplications, List<Attribute> attributes) {
+        LOG.info("inside buildProduct");
+        LOG.info("cfDataResource:{}", cfDataResource);
         if (cfDataResource == null) return null;
 
         Resource master = cfDataResource.getChild("master");
         if (master == null) return null;
+        LOG.info("master:{}", master);
         ValueMap properties = master.getValueMap();
 
         Integer id = properties.get("id", Integer.class);
@@ -373,7 +385,7 @@ public class ProductManagerImpl implements ProductManager {
 
         String brand = properties.get("brand", String.class);
         String productName = properties.get("productName", String.class);
-        LOG.info("productName:{}",productName);
+        LOG.info("Inside buildProduct productName:{}",productName);
         Integer taxonomyId = properties.get("taxonomyId", Integer.class);
         String externalUrl = properties.get("externalUrl", String.class);
         String description = properties.get("description", String.class);
