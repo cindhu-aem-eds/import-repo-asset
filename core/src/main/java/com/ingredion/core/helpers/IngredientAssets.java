@@ -18,6 +18,8 @@ import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -222,23 +224,26 @@ public class IngredientAssets {
         ZipOutputStream zos = new ZipOutputStream(baos);
         byte[] bytes = new byte[2048];
         try {
-        	//String title ="check";
+        	String title ="check";
             if (technicalDocumentsList != null) {
                 for (Asset techDocsAsset : technicalDocumentsList) {
                     InputStream is1 = techDocsAsset.getOriginal().getStream();
                     BufferedInputStream bis = new BufferedInputStream(is1);
                     
-					/*
-					 * Resource metadataNode = techDocsAsset.adaptTo(Resource.class); Resource meta
-					 * = metadataNode.getChild("jcr:content/metadata");
-					 * 
-					 * if (meta !=null && techDocsAsset.getPath().contains("technical-documents")) {
-					 * title = meta.getValueMap().get("ingredion:title", String.class); if (title ==
-					 * null || title.isEmpty()) { title = techDocsAsset.getName(); } } else { title
-					 * = techDocsAsset.getName(); }
-					 */
+					Resource metadataNode = techDocsAsset.adaptTo(Resource.class); 
+                    Resource meta = metadataNode.getChild("jcr:content/metadata");
+					if (meta !=null && techDocsAsset.getPath().contains("technical-documents")) {
+					title = meta.getValueMap().get("ingredion:title", String.class);
+                     if (title == null || title.isEmpty()) 
+                        {
+                        title = techDocsAsset.getName();
+                        } 
+                    } 
+                    else {
+                     title = techDocsAsset.getName(); 
+                    }
 
-					ZipEntry entry = new ZipEntry(techDocsAsset.getName());
+					ZipEntry entry = new ZipEntry(title);
                     zos.putNextEntry(entry);
                     int bytesRead;
                     while ((bytesRead = bis.read(bytes)) != -1) {
@@ -280,8 +285,11 @@ public class IngredientAssets {
                     log.info("MIME type using new util class: {}",assetFormat);
                     technicalDocumentsView.setFormat(assetFormat);
                     technicalDocumentsView.setSize(FileUtils.byteCountToDisplaySize(asset.getAsset().getOriginal().getSize()));
-                    technicalDocumentsView.setPath(asset.getPath());
+                    //technicalDocumentsView.setPath(asset.getPath());
+                    String downloadUrl = "/bin/ingredion-com/viewdownload?path=" + URLEncoder.encode(asset.getPath(),StandardCharsets.UTF_8);
+                    technicalDocumentsView.setPath(downloadUrl);
                     technicalDocumentsView.setId(asset.getMetadataValue("ingredion:id"));
+                    technicalDocumentsView.setTitle(asset.getMetadataValue("ingredion:title"));
                     technicalDocumentAssetsViewList.add(technicalDocumentsView);
                     Collections.sort(technicalDocumentAssetsViewList, new TechnicalDocumentsViewComparator());
                 }
