@@ -213,8 +213,10 @@ public class DefaultSdsImporter implements SdsImporter {
             String productName = metadataNode.hasProperty("ingredion:productName")
                     ? metadataNode.getProperty("ingredion:productName").getString()
                     : "";
-
-            if (!sdsIds.isEmpty() && !sdsIds.contains(id) && !productName.endsWith(".pdf")) && !(documentType.contains("SDS")) {
+            String documentType = metadataNode.hasProperty("ingredion:documentTypeId")
+                    ? metadataNode.getProperty("ingredion:documentTypeId").getString()
+                    : "";
+            if (!sdsIds.isEmpty() && !sdsIds.contains(id) && !productName.endsWith(".pdf") && !(documentType.contains("SDS"))) {
                 LOG.info("deleting SDS document from path = {} with sds id {}", assetPath,id);
                 results.add(new ImporterResult(assetPath, assetResource.getName(), ImportStatus.DELETED));
                 assetManager.deleteAsset(assetResource);
