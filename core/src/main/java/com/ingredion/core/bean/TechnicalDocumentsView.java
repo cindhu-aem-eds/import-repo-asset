@@ -7,6 +7,7 @@ public class TechnicalDocumentsView {
     String size;
     String path;
     String id;
+    String title;
 
     public String getDocumentType() {
         return documentType;
@@ -46,6 +47,16 @@ public class TechnicalDocumentsView {
 
     public void setId(String id) {
         this.id = id;
+    }
+
+       public String getTitle()
+    {
+        return title;
+    }
+
+    public void setTitle(String title)
+    {
+        this.title=title;
     }
 
 }
