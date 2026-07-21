@@ -23,6 +23,5 @@ $include "./default_filters.any"
 # Specific allow for Spanish (es-co) DAM folder to handle encoded filenames
 /0107 { /type "allow" /method "GET" /path "/content/dam/*/es-co/*" /extension '(pdf|PDF)' }
 
-/0108 { /type "allow" /method "GET" /url "/bin/ingredion-com/viewdownload" }
+/0108 { /type "allow" /method "GET" /url "/bin/ingredion-com/viewdownload" /query "path=*" }
 
-/0109 { /type "allow" /method "GET" /url "/bin/ingredion-com/viewdownload/*" }
