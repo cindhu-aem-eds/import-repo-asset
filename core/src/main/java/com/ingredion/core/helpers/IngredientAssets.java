@@ -18,8 +18,6 @@ import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -286,7 +284,7 @@ public class IngredientAssets {
                     technicalDocumentsView.setFormat(assetFormat);
                     technicalDocumentsView.setSize(FileUtils.byteCountToDisplaySize(asset.getAsset().getOriginal().getSize()));
                     //technicalDocumentsView.setPath(asset.getPath());
-                    String downloadUrl = "/bin/ingredion-com/viewdownload?path=" + URLEncoder.encode(asset.getPath(),StandardCharsets.UTF_8);
+                    String downloadUrl = "/bin/ingredion-com/viewdownload?path=" + asset.getPath();
                     technicalDocumentsView.setPath(downloadUrl);
                     technicalDocumentsView.setId(asset.getMetadataValue("ingredion:id"));
                     technicalDocumentsView.setTitle(asset.getMetadataValue("ingredion:title"));
