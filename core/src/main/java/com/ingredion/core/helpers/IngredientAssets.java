@@ -319,6 +319,17 @@ public class IngredientAssets {
                     SdsDocumentView sdsDocumentView = new SdsDocumentView();
                     SdsLocale sdsLocale = sdsLocaleList.stream().filter(locale -> locale.getLanguageCode().
                             equalsIgnoreCase(asset.getSds().getLanguageCode())).findAny().orElse(null);
+                    
+                    if(sdsLocale == null && asset.getSds().getLanguageCode().contains("BRA")) {
+                    	
+                    	if (asset.getSds().getLanguageCode().equals("BRAEN")) { 					
+                    		sdsLocale = new SdsLocale("BRAZIL", "ENGLISH", asset.getSds().getLanguageCode());
+                    	}else if (asset.getSds().getLanguageCode().equals("BRAPT")) { 					
+                    		sdsLocale = new SdsLocale("BRAZIL", "PORTUGUESE", asset.getSds().getLanguageCode());
+						}else if (asset.getSds().getLanguageCode().equals("BRASP")) { 					
+                    		sdsLocale = new SdsLocale("BRAZIL", "SPANISH", asset.getSds().getLanguageCode());
+						}
+                    }        
                     sdsDocumentView.setLocale(sdsLocale);
                     sdsDocumentView.setId(asset.getId().toString());
                     sdsDocumentView.setSize(FileUtils.byteCountToDisplaySize(asset.getAsset().getOriginal().getSize()));
